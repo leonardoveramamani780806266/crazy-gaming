@@ -1,0 +1,25 @@
+/* ========================================
+   CRAZY TEKKEN
+   ARCHIVO ORQUESTADOR DE ESTILOS
+======================================== */
+
+/* 1. ESTILOS GENERALES */
+@import url("./styles.css");
+
+/* 2. ENCABEZADO Y NAVEGACIÓN */
+@import url("./header.css");
+
+/* 3. SECCIÓN PRINCIPAL */
+@import url("./hero.css");
+
+/* 4. CATÁLOGO Y TARJETAS */
+@import url("./card.css");
+/* 5. LISTA DE MOVIMIENTOS */
+@import url("./movimientos.css");
+
+
+/* 6. PIE DE PÁGINA */
+@import url("./footer.css");
+
+/* 7. DISEÑO RESPONSIVE */
+@import url("./responsive.css");

@@ -1,0 +1,118 @@
+
+/* ========================================
+   BLOQUE: LISTA DE MOVIMIENTOS
+   CRAZY TEKKEN
+======================================== */
+
+/* CONTENEDOR PRINCIPAL */
+
+.movimientos {
+    padding: 80px 5%;
+    background: #090909;
+}
+
+/* TITULO */
+
+.movimientos__titulo {
+    color: var(--texto);
+    text-align: center;
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+/* DESCRIPCION */
+
+.movimientos__descripcion {
+    color: var(--texto-secundario);
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+/* LISTA LINEAL DE VIDEOS */
+.movimientos__contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+/* CADA VIDEO OCUPA SU PROPIO ESPACIO */
+.movimiento {
+    width: 100%;
+}
+
+/* TARJETAS */
+
+.movimiento {
+    background: linear-gradient(145deg, #202020, #0c0c0c);
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.movimiento:hover {
+    transform: translateY(-8px);
+    border-color: var(--rojo);
+    box-shadow: 0 10px 30px rgba(208, 0, 36, 0.25);
+}
+
+/* VIDEO */
+
+.movimiento__video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    border: none;
+    background: #000;
+}
+
+/* CONTENIDO */
+
+.movimiento__info {
+    padding: 18px;
+}
+
+.movimiento__titulo {
+    color: var(--texto);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.movimiento__descripcion {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* TABLETS */
+
+@media (max-width: 1024px) {
+    .movimientos__contenido {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .movimientos__contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .movimientos__titulo {
+        font-size: 25px;
+    }
+}
+/* VIDEOS DE MODOS Y NOTICIAS */
+.modos__video-contenedor,
+.noticias__video-contenedor {
+    width: 100%;
+    max-width: 900px;
+    margin: 35px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #333;
+}

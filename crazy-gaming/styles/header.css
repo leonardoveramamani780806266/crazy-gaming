@@ -25,22 +25,25 @@
 
 /* LOGOTIPO */
 
+/* LOGOTIPO CRAZY TEKKEN */
+
 .header__logo {
-    font-size: 25px;
-    font-weight: 900;
-    letter-spacing: 1px;
-
-    color: var(--texto);
-
-    transition: 0.3s ease;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 
-.header__logo span {
-    color: var(--rojo);
+.header__logo-img {
+    display: block;
+    width: 130px;
+    height: 55px;
+    object-fit: contain;
 }
-
-.header__logo:hover {
-    transform: scale(1.04);
+@media (max-width: 600px) {
+    .header__logo-img {
+        width: 105px;
+        height: 45px;
+    }
 }
 
 /* NAVEGACION */
