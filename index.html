@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Crazy Tekken: descubre los personajes, movimientos y modos de juego de Tekken 8."
+    >
+
+    <title>CRAZY TEKKEN | The King of Iron Fist</title>
+
+    <!-- ESTILOS CSS -->
+    <link rel="stylesheet" href="./styles/main.css">
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO Y NAVEGACION -->
+
+    <header class="header">
+
+      <a href="#inicio" class="header__logo">
+    <img
+        src="./assets/images/Crazy Tekken_ Redline Fighter Logo.png"
+        alt="Crazy Tekken"
+        class="header__logo-img"
+    >
+</a>
+        <button
+            class="header__toggle"
+            id="menu-toggle"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="menu"
+        >
+            &#9776;
+        </button>
+
+        <nav class="header__nav" id="menu">
+
+            <a href="#inicio" class="header__link header__link--activo">
+                Inicio
+            </a>
+
+            <a href="#personajes" class="header__link">
+                Personajes
+            </a>
+
+            <a href="#movimientos" class="header__link">
+                Movimientos
+            </a>
+
+            <a href="#modos" class="header__link">
+                Modos de juego
+            </a>
+
+            <a href="#noticias" class="header__link">
+                Noticias
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="main">
+
+
+        <!-- SECCION INICIO -->
+
+        <section class="hero" id="inicio">
+
+            <div class="hero__contenido">
+
+                <span class="hero__etiqueta">
+                    THE KING OF IRON FIST
+                </span>
+
+                <h1 class="hero__titulo">
+                    TEKKEN <span>8</span>
+                </h1>
+
+                <h2 class="hero__subtitulo">
+                    El combate definitivo comienza aquí
+                </h2>
+
+                <p class="hero__descripcion">
+                    Descubre el universo de Tekken 8, conoce a sus
+                    luchadores y explora sus estilos de combate,
+                    movimientos y características.
+                </p>
+
+                <a href="#personajes" class="hero__boton">
+                    Explorar personajes
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECCION PERSONAJES -->
+
+        <section class="catalogo" id="personajes">
+
+            <h2 class="catalogo__titulo">
+                PERSONAJES DE TEKKEN 8
+            </h2>
+
+            <p class="catalogo__descripcion">
+                Conoce a los luchadores que participan en el
+                Torneo del Rey del Puño de Hierro.
+            </p>
+
+            <!-- BUSCADOR -->
+
+            <input
+                type="text"
+                id="buscador"
+                class="catalogo__buscador"
+                placeholder="Buscar luchador..."
+                aria-label="Buscar personajes"
+            >
+
+            <!-- LISTA DINAMICA DE PERSONAJES -->
+
+            <div
+                class="catalogo__grid"
+                id="lista-personajes"
+            >
+
+                <p>Cargando personajes de Tekken 8...</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECCION MOVIMIENTOS -->
+
+        <section class="movimientos" id="movimientos">
+
+            <h2 class="movimientos__titulo">
+                MOVIMIENTOS Y COMBOS
+            </h2>
+
+            <p class="movimientos__descripcion">
+                Aprende algunos conceptos importantes del combate
+                y mejora tu estrategia dentro del juego.
+            </p>
+
+            <div class="movimientos__contenido">
+
+
+                <!-- VIDEO 1 -->
+
+                <article class="movimiento">
+
+                    <iframe
+                        class="movimiento__video"
+                        src="https://www.youtube.com/embed/gq1Mgev3K3U?autoplay=1&mute=1&loop=1&playlist=gq1Mgev3K3U&controls=1&playsinline=1"
+                        title="Movimiento 1 de Tekken 8"
+                        loading="lazy"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+
+                    <div class="movimiento__info">
+
+                        <h3 class="movimiento__titulo">
+                            Movimiento 1
+                        </h3>
+
+                        <p class="movimiento__descripcion">
+                            Explora esta técnica de combate de Tekken 8.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- VIDEO 2 -->
+
+                <article class="movimiento">
+
+                    <iframe
+                        class="movimiento__video"
+                        src="https://www.youtube.com/embed/7d2lPEIAYJY?autoplay=1&mute=1&loop=1&playlist=7d2lPEIAYJY&controls=1&playsinline=1"
+                        title="Movimiento 2 de Tekken 8"
+                        loading="lazy"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+
+                    <div class="movimiento__info">
+
+                        <h3 class="movimiento__titulo">
+                            Movimiento 2
+                        </h3>
+
+                        <p class="movimiento__descripcion">
+                            Descubre nuevas técnicas y posibilidades de combate.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- VIDEO 3 -->
+
+                <article class="movimiento">
+
+                    <iframe
+                        class="movimiento__video"
+                        src="https://www.youtube.com/embed/GUpd0ElmT3M?autoplay=1&mute=1&loop=1&playlist=GUpd0ElmT3M&controls=1&playsinline=1"
+                        title="Movimiento 3 de Tekken 8"
+                        loading="lazy"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+
+                    <div class="movimiento__info">
+
+                        <h3 class="movimiento__titulo">
+                            Movimiento 3
+                        </h3>
+
+                        <p class="movimiento__descripcion">
+                            Observa diferentes acciones durante el combate.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- VIDEO 4 -->
+
+                <article class="movimiento">
+
+                    <iframe
+                        class="movimiento__video"
+                        src="https://www.youtube.com/embed/LR-JteGt2AQ?autoplay=1&mute=1&loop=1&playlist=LR-JteGt2AQ&controls=1&playsinline=1"
+                        title="Movimiento 4 de Tekken 8"
+                        loading="lazy"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+
+                    <div class="movimiento__info">
+
+                        <h3 class="movimiento__titulo">
+                            Movimiento 4
+                        </h3>
+
+                        <p class="movimiento__descripcion">
+                            Conoce más recursos para mejorar tu juego.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- VIDEO 5 -->
+
+                <article class="movimiento">
+
+                    <iframe
+                        class="movimiento__video"
+                        src="https://www.youtube.com/embed/KbeT7HORen8?autoplay=1&mute=1&loop=1&playlist=KbeT7HORen8&controls=1&playsinline=1"
+                        title="Movimiento 5 de Tekken 8"
+                        loading="lazy"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+
+                    <div class="movimiento__info">
+
+                        <h3 class="movimiento__titulo">
+                            Movimiento 5
+                        </h3>
+
+                        <p class="movimiento__descripcion">
+                            Explora otra demostración de combate de Tekken 8.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- SECCION MODOS DE JUEGO -->
+
+        <section class="modos" id="modos">
+
+
+            <h2 class="modos__titulo">
+                MODOS DE JUEGO
+            </h2>
+            <div class="modos__video-contenedor">
+    <iframe
+        class="movimiento__video"
+        src="https://www.youtube.com/embed/cqk9c37iBGE?autoplay=1&mute=1&controls=1&playsinline=1"
+        title="Modos de juego de Tekken 8"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+</div>
+
+            <div class="modos__contenido">
+
+                <article class="modo">
+
+                    <h3 class="modo__titulo">
+                        Modo Historia
+                    </h3>
+
+                    <p class="modo__descripcion">
+                        Vive la historia de Jin Kazama y su
+                        enfrentamiento contra Kazuya Mishima.
+                    </p>
+
+                </article>
+
+
+                <article class="modo">
+
+                    <h3 class="modo__titulo">
+                        Arcade Quest
+                    </h3>
+
+                    <p class="modo__descripcion">
+                        Explora una experiencia inspirada en
+                        las salas recreativas y los torneos.
+                    </p>
+
+                </article>
+
+
+                <article class="modo">
+
+                    <h3 class="modo__titulo">
+                        Combate Online
+                    </h3>
+
+                    <p class="modo__descripcion">
+                        Enfréntate a jugadores de diferentes
+                        partes del mundo.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECCION NOTICIAS -->
+
+        <section class="noticias" id="noticias">
+
+            <h2 class="noticias__titulo">
+                NOTICIAS Y ACTUALIZACIONES
+            </h2>
+            <div class="noticias__video-contenedor">
+    <iframe
+        class="movimiento__video"
+        src="https://www.youtube.com/embed/X6rkUjOVftU?autoplay=1&mute=1&controls=1&playsinline=1"
+        title="Noticias de Tekken 8"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+</div>
+
+           
+<div class="noticias__grid" id="lista-noticias">
+
+    <!-- NOTICIA 1 -->
+    <article class="noticia-card">
+
+        <span class="noticia-card__categoria">
+            NUEVO PERSONAJE
+        </span>
+
+        <h3 class="noticia-card__titulo">
+            Roger Jr. llega a Tekken 8
+        </h3>
+
+        <span class="noticia-card__fecha">
+            10 de noviembre de 2026
+        </span>
+
+        <p class="noticia-card__descripcion">
+            Roger Jr. se incorpora al elenco de luchadores
+            de Tekken 8 como parte de la tercera temporada.
+        </p>
+
+        <a
+            href="https://www.bandainamcoent.com/news/tekken-8-dlc-adds-kicking-powerhouse-roger-jr-features-new-nike-x-tekken-in-game-items"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="noticia-card__enlace">
+            Leer noticia
+        </a>
+
+    </article>
+
+
+    <!-- NOTICIA 2 -->
+    <article class="noticia-card">
+
+        <span class="noticia-card__categoria">
+            COLABORACIÓN
+        </span>
+
+        <h3 class="noticia-card__titulo">
+            Nike x TEKKEN
+        </h3>
+
+        <span class="noticia-card__fecha">
+            10 de noviembre de 2026
+        </span>
+
+        <p class="noticia-card__descripcion">
+            Una colaboración especial incorpora artículos
+            inspirados en King y un escenario temático de Nike.
+        </p>
+
+        <a
+            href="https://www.bandainamcoent.com/news/tekken-8-dlc-adds-kicking-powerhouse-roger-jr-features-new-nike-x-tekken-in-game-items"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="noticia-card__enlace">
+            Leer noticia
+        </a>
+
+    </article>
+
+
+    <!-- NOTICIA 3 -->
+    <article class="noticia-card">
+
+        <span class="noticia-card__categoria">
+            ACTUALIZACIÓN
+        </span>
+
+        <h3 class="noticia-card__titulo">
+            Actualización 3.03.01
+        </h3>
+
+        <span class="noticia-card__fecha">
+            12 de noviembre de 2026
+        </span>
+
+        <p class="noticia-card__descripcion">
+            La actualización corrige errores relacionados
+            con los ataques y las posiciones durante los combates.
+        </p>
+
+        <a
+            href="https://www.bandainamcoent.com/news/tekken-8-patch-notes-v3-03-01"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="noticia-card__enlace">
+            Leer noticia
+        </a>
+
+    </article>
+
+</div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- PIE DE PAGINA -->
+
+    <footer class="footer">
+
+        <div class="footer__contenido">
+
+            <div class="footer__marca">
+
+                <h2 class="footer__logo">
+                    CRAZY <span>TEKKEN</span>
+                </h2>
+
+                <p class="footer__descripcion">
+                    Descubre los luchadores, sus características
+                    y el universo de Tekken 8.
+                </p>
+
+            </div>
+
+
+           
+
+
+            <p class="footer__copyright">
+                © 2026 Crazy Tekken. Todos los derechos reservados.
+            </p>
+
+
+            <p class="footer__aviso">
+                Sitio web de carácter educativo y no oficial.
+                Tekken pertenece a Bandai Namco Entertainment.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- CONEXION CON LA API EXTERNA -->
+
+    <script src="./scripts/api.js" defer></script>
+
+    <!-- FUNCIONES PRINCIPALES -->
+
+    <script src="./scripts/app.js" defer></script>
+
+</body>
+
+</html>

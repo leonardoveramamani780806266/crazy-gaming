@@ -1,0 +1,162 @@
+/* ========================================
+   BLOQUE: PERSONAJES Y TARJETAS
+   CRAZY TEKKEN
+======================================== */
+
+/* BUSCADOR */
+
+.catalogo__buscador {
+    display: block;
+
+    width: 100%;
+    max-width: 450px;
+
+    padding: 14px 18px;
+    margin-bottom: 30px;
+
+    background: var(--panel);
+    color: var(--texto);
+
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+.catalogo__buscador::placeholder {
+    color: var(--texto-secundario);
+}
+
+.catalogo__buscador:focus {
+    border-color: var(--rojo);
+    box-shadow: 0 0 12px rgba(208, 0, 36, 0.25);
+}
+
+/* CUADRICULA */
+
+.catalogo__grid,
+#lista-personajes {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+/* TARJETA */
+
+.card {
+    background: linear-gradient(
+        145deg,
+        #202020,
+        #0c0c0c
+    );
+
+    border: 1px solid #333333;
+    border-radius: 12px;
+
+    overflow: hidden;
+    position: relative;
+
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* EFECTO HOVER */
+
+.card:hover {
+    transform: translateY(-8px);
+
+    border-color: var(--rojo);
+
+    box-shadow: 0 10px 30px rgba(208, 0, 36, 0.25);
+}
+
+/* IMAGEN */
+
+.card__imagen {
+    width: 100%;
+    height: 280px;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center top;
+
+    background: #111111;
+
+    transition: transform 0.4s ease;
+}
+
+.card:hover .card__imagen {
+    transform: scale(1.05);
+}
+
+/* CONTENIDO */
+
+.card__contenido {
+    padding: 20px;
+}
+
+/* NOMBRE */
+
+.card__titulo {
+    color: var(--texto);
+
+    font-size: 20px;
+    font-weight: 900;
+
+    text-transform: uppercase;
+
+    margin-bottom: 14px;
+
+    border-bottom: 2px solid var(--rojo);
+
+    padding-bottom: 10px;
+}
+
+/* INFORMACION */
+
+.card__genero {
+    color: var(--texto-secundario);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin-bottom: 8px;
+}
+
+.card__genero strong {
+    color: var(--rojo-hover);
+}
+
+/* TABLETS */
+
+@media (max-width: 1024px) {
+
+    .catalogo__grid,
+    #lista-personajes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .catalogo__grid,
+    #lista-personajes {
+        grid-template-columns: 1fr;
+    }
+
+    .card__imagen {
+        height: 320px;
+    }
+
+    .card__contenido {
+        padding: 18px;
+    }
+}
