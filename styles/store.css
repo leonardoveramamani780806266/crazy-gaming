@@ -1,0 +1,472 @@
+
+/* ========================================
+   CRAZY TEKKEN STORE
+   ESTILOS GENERALES
+======================================== */
+
+:root {
+    --store-red: #d00024;
+    --store-red-hover: #ff173f;
+    --store-black: #080808;
+    --store-dark: #121212;
+    --store-gray: #1c1c1c;
+    --store-white: #ffffff;
+    --store-text: #cccccc;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--store-black);
+    color: var(--store-white);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.store-header,
+.store-hero,
+.store-products,
+.store-game,
+.store-footer {
+    box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.store-header {
+    min-height: 80px;
+    padding: 15px 7%;
+    background: #050505;
+    border-bottom: 2px solid var(--store-red);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.store-logo {
+    color: white;
+    font-size: 25px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.store-logo span,
+.store-footer span {
+    color: var(--store-red);
+}
+
+.store-nav {
+    display: flex;
+    gap: 30px;
+}
+
+.store-nav a,
+.store-back {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.store-nav a:hover,
+.store-back:hover {
+    color: var(--store-red-hover);
+}
+
+.store-back {
+    padding: 12px 18px;
+    border: 1px solid var(--store-red);
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.store-hero {
+    min-height: 440px;
+    padding: 80px 8%;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(90deg, #080808 15%, rgba(8,8,8,.75)),
+        url("../assets/images/tekken-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.store-hero-content {
+    max-width: 650px;
+}
+
+.store-subtitle,
+.store-section-title > p:first-child {
+    color: var(--store-red-hover);
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.store-hero h1 {
+    font-size: clamp(38px, 6vw, 70px);
+    margin: 15px 0;
+    font-weight: 900;
+}
+
+.store-hero h1 span,
+.store-game h2 span {
+    color: var(--store-red);
+}
+
+.store-hero-content > p:not(.store-subtitle) {
+    color: var(--store-text);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   BOTONES
+======================================== */
+
+.store-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 25px;
+
+    background: var(--store-red);
+    color: white;
+
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    border: 0;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.store-button:hover {
+    background: var(--store-red-hover);
+    transform: translateY(-3px);
+}
+
+/* ========================================
+   PRODUCTOS
+======================================== */
+
+.store-products {
+    padding: 80px 7%;
+    background: var(--store-dark);
+}
+
+.store-section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.store-section-title h2 {
+    font-size: clamp(30px, 5vw, 45px);
+    margin: 10px 0;
+}
+
+.store-section-title h2 span {
+    color: var(--store-red);
+}
+
+.store-section-title > p:last-child {
+    color: var(--store-text);
+}
+
+/* Buscador y filtros */
+
+.store-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 35px auto;
+    max-width: 800px;
+}
+
+.store-controls input,
+.store-controls select {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 14px;
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    outline: none;
+    font-size: 15px;
+}
+
+.store-controls input {
+    flex: 1;
+}
+
+.store-controls select {
+    width: 230px;
+}
+
+.store-controls input:focus,
+.store-controls select:focus {
+    border-color: var(--store-red);
+}
+
+/* Cuadrícula de productos */
+
+.store-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.store-loading {
+    color: var(--store-text);
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+/* Tarjetas creadas mediante JavaScript */
+
+.store-card {
+    overflow: hidden;
+    background: #151515;
+    border: 1px solid #292929;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.store-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--store-red);
+}
+
+.store-card img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: #222;
+}
+
+.store-card-content {
+    padding: 20px;
+}
+
+.store-card-category {
+    color: var(--store-red-hover);
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.store-card h3 {
+    font-size: 19px;
+    margin: 10px 0;
+}
+
+.store-card p {
+    color: var(--store-text);
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.store-card .store-button {
+    display: block;
+    text-align: center;
+}
+
+/* ========================================
+   VIDEOJUEGO TEKKEN 8
+======================================== */
+
+.store-game {
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    gap: 55px;
+    background: #090909;
+}
+
+.store-game-image,
+.store-game-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.store-game-image img {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    border: 2px solid var(--store-red);
+}
+
+.store-game-content > p:first-child {
+    color: var(--store-red-hover);
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.store-game h2 {
+    font-size: clamp(40px, 5vw, 60px);
+    margin: 15px 0;
+}
+
+.store-game-content > p:not(:first-child) {
+    color: var(--store-text);
+    line-height: 1.8;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.store-footer {
+    padding: 45px 20px;
+    text-align: center;
+    background: #050505;
+    border-top: 2px solid var(--store-red);
+}
+
+.store-footer h2 {
+    font-size: 25px;
+}
+
+.store-footer p {
+    color: var(--store-text);
+}
+
+.store-footer a {
+    display: inline-block;
+    margin: 12px;
+    color: white;
+}
+
+.store-copyright {
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+/* ========================================
+   RESPONSIVE: TABLETS
+======================================== */
+
+@media (max-width: 1000px) {
+    .store-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .store-header {
+        padding: 15px 4%;
+    }
+
+    .store-game {
+        gap: 30px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE: CELULARES
+======================================== */
+
+@media (max-width: 650px) {
+    .store-header {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .store-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .store-hero {
+        min-height: 400px;
+        padding: 55px 7%;
+    }
+
+    .store-controls {
+        flex-direction: column;
+    }
+
+    .store-controls input,
+    .store-controls select {
+        width: 100%;
+    }
+
+    .store-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .store-game {
+        flex-direction: column;
+        padding: 55px 7%;
+    }
+
+    .store-products {
+        padding: 55px 6%;
+    }
+}
+
+/* ========================================
+   NAVEGACION POR VISTAS
+======================================== */
+
+/* Oculta las secciones que no están seleccionadas */
+.main > section[data-vista][hidden] {
+    display: none !important;
+}
+
+/* Permite que cada sección conserve sus estilos originales */
+.main > section[data-vista]:not([hidden]) {
+    animation: aparecerVista 0.35s ease;
+}
+
+/* Animación al cambiar de apartado */
+@keyframes aparecerVista {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Destaca el apartado seleccionado */
+.header__link.vista-activa {
+    color: #ff173f;
+    border-bottom: 2px solid #d00024;
+}
+
+/* Navegación horizontal */
+.header__nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 650px) {
+
+    .header__nav {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        padding: 12px 0;
+    }
+
+    .header__link {
+        white-space: nowrap;
+    }
+
+}

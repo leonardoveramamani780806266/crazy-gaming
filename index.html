@@ -9,7 +9,7 @@
 
     <meta
         name="description"
-        content="Crazy Tekken: descubre los personajes, movimientos y modos de juego de Tekken 8."
+        content="Crazy Tekken: descubre personajes, movimientos, noticias y productos de Tekken 8."
     >
 
     <title>CRAZY TEKKEN | The King of Iron Fist</title>
@@ -17,21 +17,27 @@
     <!-- ESTILOS CSS -->
     <link rel="stylesheet" href="./styles/main.css">
 
+    <!-- ESTILOS DE LA TIENDA INTEGRADA -->
+    <link rel="stylesheet" href="./styles/store.css">
+
 </head>
 
 <body>
 
-    <!-- ENCABEZADO Y NAVEGACION -->
+    <!-- ========================================
+         ENCABEZADO Y NAVEGACION
+    ========================================= -->
 
     <header class="header">
 
-      <a href="#inicio" class="header__logo">
-    <img
-        src="./assets/images/Crazy Tekken_ Redline Fighter Logo.png"
-        alt="Crazy Tekken"
-        class="header__logo-img"
-    >
-</a>
+        <a href="#inicio" class="header__logo">
+            <img
+                src="./assets/images/Crazy Tekken_ Redline Fighter Logo.png"
+                alt="Crazy Tekken"
+                class="header__logo-img"
+            >
+        </a>
+
         <button
             class="header__toggle"
             id="menu-toggle"
@@ -64,19 +70,32 @@
                 Noticias
             </a>
 
+            <a href="#store" class="header__link">
+                Store
+            </a>
+
         </nav>
 
     </header>
 
 
-    <!-- CONTENIDO PRINCIPAL -->
+    <!-- ========================================
+         CONTENIDO PRINCIPAL
+         NAVEGACION POR APARTADOS
+    ========================================= -->
 
     <main class="main">
 
 
-        <!-- SECCION INICIO -->
+        <!-- ========================================
+             SECCION INICIO
+        ========================================= -->
 
-        <section class="hero" id="inicio">
+        <section
+            class="hero"
+            id="inicio"
+            data-vista="inicio"
+        >
 
             <div class="hero__contenido">
 
@@ -107,9 +126,16 @@
         </section>
 
 
-        <!-- SECCION PERSONAJES -->
+        <!-- ========================================
+             SECCION PERSONAJES
+        ========================================= -->
 
-        <section class="catalogo" id="personajes">
+        <section
+            class="catalogo"
+            id="personajes"
+            data-vista="personajes"
+            hidden
+        >
 
             <h2 class="catalogo__titulo">
                 PERSONAJES DE TEKKEN 8
@@ -120,8 +146,6 @@
                 Torneo del Rey del Puño de Hierro.
             </p>
 
-            <!-- BUSCADOR -->
-
             <input
                 type="text"
                 id="buscador"
@@ -130,12 +154,7 @@
                 aria-label="Buscar personajes"
             >
 
-            <!-- LISTA DINAMICA DE PERSONAJES -->
-
-            <div
-                class="catalogo__grid"
-                id="lista-personajes"
-            >
+            <div class="catalogo__grid" id="lista-personajes">
 
                 <p>Cargando personajes de Tekken 8...</p>
 
@@ -144,9 +163,16 @@
         </section>
 
 
-        <!-- SECCION MOVIMIENTOS -->
+        <!-- ========================================
+             SECCION MOVIMIENTOS
+        ========================================= -->
 
-        <section class="movimientos" id="movimientos">
+        <section
+            class="movimientos"
+            id="movimientos"
+            data-vista="movimientos"
+            hidden
+        >
 
             <h2 class="movimientos__titulo">
                 MOVIMIENTOS Y COMBOS
@@ -158,7 +184,6 @@
             </p>
 
             <div class="movimientos__contenido">
-
 
                 <!-- VIDEO 1 -->
 
@@ -299,29 +324,37 @@
 
                 </article>
 
-
             </div>
 
         </section>
 
 
-        <!-- SECCION MODOS DE JUEGO -->
+        <!-- ========================================
+             SECCION MODOS DE JUEGO
+        ========================================= -->
 
-        <section class="modos" id="modos">
-
+        <section
+            class="modos"
+            id="modos"
+            data-vista="modos"
+            hidden
+        >
 
             <h2 class="modos__titulo">
                 MODOS DE JUEGO
             </h2>
+
             <div class="modos__video-contenedor">
-    <iframe
-        class="movimiento__video"
-        src="https://www.youtube.com/embed/cqk9c37iBGE?autoplay=1&mute=1&controls=1&playsinline=1"
-        title="Modos de juego de Tekken 8"
-        allow="autoplay; encrypted-media; picture-in-picture"
-        allowfullscreen>
-    </iframe>
-</div>
+
+                <iframe
+                    class="movimiento__video"
+                    src="https://www.youtube.com/embed/cqk9c37iBGE?autoplay=1&mute=1&controls=1&playsinline=1"
+                    title="Modos de juego de Tekken 8"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
 
             <div class="modos__contenido">
 
@@ -338,7 +371,6 @@
 
                 </article>
 
-
                 <article class="modo">
 
                     <h3 class="modo__titulo">
@@ -351,7 +383,6 @@
                     </p>
 
                 </article>
-
 
                 <article class="modo">
 
@@ -371,119 +402,257 @@
         </section>
 
 
-        <!-- SECCION NOTICIAS -->
+        <!-- ========================================
+             SECCION NOTICIAS
+        ========================================= -->
 
-        <section class="noticias" id="noticias">
+        <section
+            class="noticias"
+            id="noticias"
+            data-vista="noticias"
+            hidden
+        >
 
             <h2 class="noticias__titulo">
                 NOTICIAS Y ACTUALIZACIONES
             </h2>
+
             <div class="noticias__video-contenedor">
-    <iframe
-        class="movimiento__video"
-        src="https://www.youtube.com/embed/X6rkUjOVftU?autoplay=1&mute=1&controls=1&playsinline=1"
-        title="Noticias de Tekken 8"
-        allow="autoplay; encrypted-media; picture-in-picture"
-        allowfullscreen>
-    </iframe>
-</div>
 
-           
-<div class="noticias__grid" id="lista-noticias">
+                <iframe
+                    class="movimiento__video"
+                    src="https://www.youtube.com/embed/X6rkUjOVftU?autoplay=1&mute=1&controls=1&playsinline=1"
+                    title="Noticias de Tekken 8"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
 
-    <!-- NOTICIA 1 -->
-    <article class="noticia-card">
+            </div>
 
-        <span class="noticia-card__categoria">
-            NUEVO PERSONAJE
-        </span>
+            <div class="noticias__grid" id="lista-noticias">
 
-        <h3 class="noticia-card__titulo">
-            Roger Jr. llega a Tekken 8
-        </h3>
+                <!-- NOTICIA 1 -->
 
-        <span class="noticia-card__fecha">
-            10 de noviembre de 2026
-        </span>
+                <article class="noticia-card">
 
-        <p class="noticia-card__descripcion">
-            Roger Jr. se incorpora al elenco de luchadores
-            de Tekken 8 como parte de la tercera temporada.
-        </p>
+                    <span class="noticia-card__categoria">
+                        NUEVO PERSONAJE
+                    </span>
 
-        <a
-            href="https://www.bandainamcoent.com/news/tekken-8-dlc-adds-kicking-powerhouse-roger-jr-features-new-nike-x-tekken-in-game-items"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="noticia-card__enlace">
-            Leer noticia
-        </a>
+                    <h3 class="noticia-card__titulo">
+                        Roger Jr. llega a Tekken 8
+                    </h3>
 
-    </article>
+                    <span class="noticia-card__fecha">
+                        10 de noviembre de 2026
+                    </span>
 
+                    <p class="noticia-card__descripcion">
+                        Roger Jr. se incorpora al elenco de luchadores
+                        de Tekken 8 como parte de la tercera temporada.
+                    </p>
 
-    <!-- NOTICIA 2 -->
-    <article class="noticia-card">
+                    <a
+                        href="https://www.bandainamcoent.com/news/tekken-8-dlc-adds-kicking-powerhouse-roger-jr-features-new-nike-x-tekken-in-game-items"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="noticia-card__enlace">
+                        Leer noticia
+                    </a>
 
-        <span class="noticia-card__categoria">
-            COLABORACIÓN
-        </span>
-
-        <h3 class="noticia-card__titulo">
-            Nike x TEKKEN
-        </h3>
-
-        <span class="noticia-card__fecha">
-            10 de noviembre de 2026
-        </span>
-
-        <p class="noticia-card__descripcion">
-            Una colaboración especial incorpora artículos
-            inspirados en King y un escenario temático de Nike.
-        </p>
-
-        <a
-            href="https://www.bandainamcoent.com/news/tekken-8-dlc-adds-kicking-powerhouse-roger-jr-features-new-nike-x-tekken-in-game-items"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="noticia-card__enlace">
-            Leer noticia
-        </a>
-
-    </article>
+                </article>
 
 
-    <!-- NOTICIA 3 -->
-    <article class="noticia-card">
+                <!-- NOTICIA 2 -->
 
-        <span class="noticia-card__categoria">
-            ACTUALIZACIÓN
-        </span>
+                <article class="noticia-card">
 
-        <h3 class="noticia-card__titulo">
-            Actualización 3.03.01
-        </h3>
+                    <span class="noticia-card__categoria">
+                        COLABORACIÓN
+                    </span>
 
-        <span class="noticia-card__fecha">
-            12 de noviembre de 2026
-        </span>
+                    <h3 class="noticia-card__titulo">
+                        Nike x TEKKEN
+                    </h3>
 
-        <p class="noticia-card__descripcion">
-            La actualización corrige errores relacionados
-            con los ataques y las posiciones durante los combates.
-        </p>
+                    <span class="noticia-card__fecha">
+                        10 de noviembre de 2026
+                    </span>
 
-        <a
-            href="https://www.bandainamcoent.com/news/tekken-8-patch-notes-v3-03-01"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="noticia-card__enlace">
-            Leer noticia
-        </a>
+                    <p class="noticia-card__descripcion">
+                        Una colaboración especial incorpora artículos
+                        inspirados en King y un escenario temático de Nike.
+                    </p>
 
-    </article>
+                    <a
+                        href="https://www.bandainamcoent.com/news/tekken-8-dlc-adds-kicking-powerhouse-roger-jr-features-new-nike-x-tekken-in-game-items"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="noticia-card__enlace">
+                        Leer noticia
+                    </a>
 
-</div>
+                </article>
+
+
+                <!-- NOTICIA 3 -->
+
+                <article class="noticia-card">
+
+                    <span class="noticia-card__categoria">
+                        ACTUALIZACIÓN
+                    </span>
+
+                    <h3 class="noticia-card__titulo">
+                        Actualización 3.03.01
+                    </h3>
+
+                    <span class="noticia-card__fecha">
+                        12 de noviembre de 2026
+                    </span>
+
+                    <p class="noticia-card__descripcion">
+                        La actualización corrige errores relacionados
+                        con los ataques y las posiciones durante los combates.
+                    </p>
+
+                    <a
+                        href="https://www.bandainamcoent.com/news/tekken-8-patch-notes-v3-03-01"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="noticia-card__enlace">
+                        Leer noticia
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             SECCION CRAZY TEKKEN STORE
+        ========================================= -->
+
+        <section
+            class="store-products"
+            id="store"
+            data-vista="store"
+            hidden
+        >
+
+            <div class="store-section-title">
+
+                <p>THE KING OF IRON FIST</p>
+
+                <h2>CRAZY <span>TEKKEN STORE</span></h2>
+
+                <p>
+                    Lleva tu pasión por Tekken más allá del combate.
+                    Descubre figuras, ropa, accesorios y coleccionables.
+                </p>
+
+            </div>
+
+
+            <!-- BUSCADOR Y FILTROS -->
+
+            <div class="store-controls">
+
+                <input
+                    type="search"
+                    id="store-search"
+                    placeholder="Buscar productos..."
+                    aria-label="Buscar productos"
+                >
+
+                <select
+                    id="store-category"
+                    aria-label="Filtrar por categoría"
+                >
+
+                    <option value="todos">
+                        Todas las categorías
+                    </option>
+
+                    <option value="figuras">
+                        Figuras
+                    </option>
+
+                    <option value="ropa">
+                        Ropa
+                    </option>
+
+                    <option value="posters">
+                        Posters
+                    </option>
+
+                    <option value="accesorios">
+                        Accesorios
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CATALOGO DINAMICO -->
+
+            <div class="store-grid" id="store-grid">
+
+                <p class="store-loading">
+                    Cargando productos...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             SECCION VIDEOJUEGO TEKKEN 8
+        ========================================= -->
+
+        <section
+            class="store-game"
+            id="videojuego"
+            data-vista="store"
+            hidden
+        >
+
+            <div class="store-game-image">
+
+                <img
+                    src="./assets/images/tekken-hero.jpg"
+                    alt="Promoción del videojuego Tekken 8"
+                    loading="lazy"
+                >
+
+            </div>
+
+            <div class="store-game-content">
+
+                <p>EL COMBATE DEFINITIVO</p>
+
+                <h2>TEKKEN <span>8</span></h2>
+
+                <p>
+                    Experimenta la nueva generación de combates.
+                    Elige tu luchador y demuestra quién domina
+                    el torneo del Rey del Puño de Hierro.
+                </p>
+
+                <a
+                    href="https://store.steampowered.com/app/1778820/TEKKEN_8/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="store-button"
+                >
+                    COMPRAR EN STEAM
+                </a>
+
+            </div>
 
         </section>
 
@@ -491,7 +660,9 @@
     </main>
 
 
-    <!-- PIE DE PAGINA -->
+    <!-- ========================================
+         PIE DE PAGINA
+    ========================================= -->
 
     <footer class="footer">
 
@@ -510,14 +681,9 @@
 
             </div>
 
-
-           
-
-
             <p class="footer__copyright">
                 © 2026 Crazy Tekken. Todos los derechos reservados.
             </p>
-
 
             <p class="footer__aviso">
                 Sitio web de carácter educativo y no oficial.
@@ -529,14 +695,17 @@
     </footer>
 
 
-    <!-- CONEXION CON LA API EXTERNA -->
+    <!-- ========================================
+         ARCHIVOS JAVASCRIPT
+    ========================================= -->
 
     <script src="./scripts/api.js" defer></script>
 
-    <!-- FUNCIONES PRINCIPALES -->
-
     <script src="./scripts/app.js" defer></script>
 
-</body>
+    <script src="./scripts/store.js" defer></script>
 
+    <script src="./scripts/navegacion.js" defer></script>
+
+</body>
 </html>
