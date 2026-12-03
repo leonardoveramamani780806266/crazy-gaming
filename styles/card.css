@@ -1,28 +1,163 @@
+/* ========================================
+   CRAZY TEKKEN
+   TARJETAS Y VENTANA DE DETALLES
+======================================== */
+
 
 /* ========================================
-   TARJETAS INTERACTIVAS
+   CUADRICULA DE PERSONAJES
+======================================== */
+
+/* Organiza las tarjetas en filas y columnas. */
+
+.catalogo__grid,
+#lista-personajes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 22px;
+    width: 100%;
+
+    align-items: stretch;
+}
+
+/* Evita que las tarjetas se expandan fuera de su columna. */
+
+#lista-personajes .card,
+.catalogo__grid .card {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ========================================
+   TARJETAS DE PERSONAJES
 ======================================== */
 
 .card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #202020,
+        #0c0c0c
+    );
+
+    border: 1px solid #333333;
+    border-radius: 12px;
+
     cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
+
+/* Efecto al pasar el cursor. */
 
 .card:hover {
     transform: translateY(-7px);
+
+    border-color: #d00024;
+
+    box-shadow: 0 10px 30px rgba(208, 0, 36, 0.25);
 }
+
+/* Accesibilidad al seleccionar con teclado. */
 
 .card:focus-visible {
     outline: 3px solid #ff173f;
     outline-offset: 4px;
 }
 
+
+/* ========================================
+   IMAGEN DE LOS PERSONAJES
+======================================== */
+
+.card__imagen {
+    display: block;
+
+    width: 100%;
+    height: 280px;
+
+    object-fit: cover;
+    object-position: center top;
+
+    background: #111111;
+
+    transition: transform 0.4s ease;
+}
+
+/* Efecto de acercamiento de la imagen. */
+
+.card:hover .card__imagen {
+    transform: scale(1.05);
+}
+
+
+/* ========================================
+   CONTENIDO DE LAS TARJETAS
+======================================== */
+
+.card__contenido {
+    padding: 20px;
+
+    flex: 1;
+}
+
+
+/* NOMBRE DEL PERSONAJE */
+
+.card__titulo {
+    color: white;
+
+    font-size: 20px;
+    font-weight: 900;
+
+    text-transform: uppercase;
+
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+
+    border-bottom: 2px solid #d00024;
+}
+
+
+/* INFORMACION DEL PERSONAJE */
+
+.card__genero {
+    color: #aaaaaa;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin-bottom: 8px;
+}
+
+.card__genero strong {
+    color: #ff173f;
+}
+
+
+/* ENLACE VISUAL PARA VER DETALLES */
+
 .card__detalle {
     display: inline-block;
+
     margin-top: 12px;
+
     color: #ff173f;
+
     font-weight: bold;
     font-size: 12px;
+    letter-spacing: 1px;
 }
 
 
@@ -33,6 +168,7 @@
 .personaje-modal {
     position: fixed;
     inset: 0;
+
     z-index: 9999;
 
     display: flex;
@@ -42,16 +178,26 @@
     padding: 20px;
 
     background: rgba(0, 0, 0, 0.88);
+
     backdrop-filter: blur(8px);
 }
+
+/* Oculta la ventana cuando está cerrada. */
 
 .personaje-modal[hidden] {
     display: none !important;
 }
 
+/* Evita desplazamientos de la página con la ventana abierta. */
+
 .modal-abierto {
     overflow: hidden;
 }
+
+
+/* ========================================
+   CONTENEDOR DE DETALLES
+======================================== */
 
 .personaje-modal__contenido {
     position: relative;
@@ -65,7 +211,8 @@
 
     overflow-y: auto;
 
-    background: #111;
+    background: #111111;
+
     border: 1px solid #d00024;
     border-radius: 14px;
 
@@ -73,6 +220,9 @@
 
     animation: aparecerPersonaje 0.3s ease;
 }
+
+
+/* ANIMACION DE APARICION */
 
 @keyframes aparecerPersonaje {
 
@@ -88,10 +238,13 @@
 }
 
 
-/* BOTON CERRAR */
+/* ========================================
+   BOTON CERRAR
+======================================== */
 
 .personaje-modal__cerrar {
     position: absolute;
+
     top: 12px;
     right: 15px;
 
@@ -107,6 +260,7 @@
     color: white;
 
     font-size: 27px;
+
     cursor: pointer;
 
     transition: background 0.3s ease;
@@ -117,81 +271,105 @@
 }
 
 
-/* IMAGEN DEL PERSONAJE */
+/* ========================================
+   IMAGEN EN LA VENTANA DE DETALLES
+======================================== */
 
 .personaje-modal__imagen-contenedor {
     min-height: 400px;
+
     background: #080808;
+
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .personaje-modal__imagen {
+    display: block;
+
     width: 100%;
     height: 100%;
+
     max-height: 550px;
 
     object-fit: contain;
 }
 
 
-/* INFORMACION */
+/* ========================================
+   INFORMACION DEL PERSONAJE
+======================================== */
 
 .personaje-modal__informacion {
     padding: 45px 30px 30px;
+
     color: white;
 }
 
 .personaje-modal__etiqueta {
     color: #ff173f;
+
     font-size: 12px;
     font-weight: bold;
+
     letter-spacing: 2px;
 }
 
 .personaje-modal__informacion h2 {
     margin: 10px 0 20px;
+
     font-size: 32px;
+
     text-transform: uppercase;
 }
 
 .personaje-modal__informacion > p {
     margin-bottom: 12px;
-    color: #ccc;
+
+    color: #cccccc;
+
     line-height: 1.6;
 }
 
 
-/* CARACTERISTICAS */
+/* ========================================
+   CARACTERISTICAS DEL PERSONAJE
+======================================== */
 
 .personaje-modal__caracteristicas {
     display: grid;
+
     grid-template-columns: 1fr 1fr;
+
     gap: 12px;
+
     margin-top: 25px;
 }
 
 .personaje-modal__dato {
     display: flex;
     flex-direction: column;
+
     gap: 8px;
 
     padding: 14px;
 
     background: #1b1b1b;
-    border-left: 3px solid #d00024;
 
+    border-left: 3px solid #d00024;
     border-radius: 5px;
 }
 
 .personaje-modal__dato span {
-    color: #999;
+    color: #999999;
+
     font-size: 12px;
 }
 
 .personaje-modal__dato strong {
     color: white;
+
     font-size: 14px;
 }
 
@@ -200,7 +378,34 @@
    DISEÑO RESPONSIVE
 ======================================== */
 
+/* TABLETS */
+
+@media (max-width: 1024px) {
+
+    .catalogo__grid,
+    #lista-personajes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* CELULARES */
+
 @media (max-width: 650px) {
+
+    .catalogo__grid,
+    #lista-personajes {
+        grid-template-columns: 1fr;
+    }
+
+    .card__imagen {
+        height: 320px;
+    }
+
+    .card__contenido {
+        padding: 18px;
+    }
 
     .personaje-modal {
         padding: 10px;
@@ -208,6 +413,7 @@
 
     .personaje-modal__contenido {
         grid-template-columns: 1fr;
+
         max-height: 94vh;
     }
 
@@ -231,4 +437,16 @@
     .personaje-modal__caracteristicas {
         grid-template-columns: 1fr 1fr;
     }
+
+}
+
+
+/* CELULARES PEQUEÑOS */
+
+@media (max-width: 380px) {
+
+    .personaje-modal__caracteristicas {
+        grid-template-columns: 1fr;
+    }
+
 }
