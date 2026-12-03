@@ -1,4 +1,3 @@
-
 /* ========================================
    CRAZY TEKKEN
    LOGICA PRINCIPAL DE LA PAGINA
@@ -62,7 +61,6 @@ function obtenerDato(personaje, propiedades) {
 
 function crearTarjeta(personaje) {
 
-    // Buscamos la posición del personaje en el catálogo original.
     const indice = personajes.indexOf(personaje);
 
     return `
@@ -237,6 +235,175 @@ let elementoAnterior = null;
 
 
 // ========================================
+// NORMALIZAR NOMBRES
+// ========================================
+
+function normalizarNombre(nombre) {
+
+    return String(nombre || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+}
+
+
+// ========================================
+// BUSCAR DATOS COMPLEMENTARIOS LOCALES
+// ========================================
+
+function obtenerDatosLocales(personaje) {
+
+    const equivalencias = {
+
+        alisa: "alisa",
+        alisabosconovitch: "alisa",
+
+        anna: "anna",
+        annawilliams: "anna",
+
+        armorking: "armor_king",
+
+        asuka: "asuka",
+        asukakazama: "asuka",
+
+        azucena: "azucena",
+        azucenamilagrosortizcastillo: "azucena",
+
+        bob: "bob",
+        robertrichards: "bob",
+
+        bryan: "bryan",
+        bryanfury: "bryan",
+
+        claudio: "claudio",
+        claudioserafino: "claudio",
+
+        clive: "clive",
+        cliverosfield: "clive",
+
+        deviljin: "devil_jin",
+
+        dragunov: "dragunov",
+        sergeidragunov: "dragunov",
+
+        eddy: "eddy",
+        eddygordo: "eddy",
+
+        fahkumram: "fahkumram",
+
+        feng: "feng",
+        fengwei: "feng",
+
+        heihachi: "heihachi",
+        heihachimishima: "heihachi",
+
+        hwoarang: "hwoarang",
+
+        jack8: "jack8",
+
+        jin: "jin",
+        jinkazama: "jin",
+
+        jun: "jun",
+        junkazama: "jun",
+
+        kazuya: "kazuya",
+        kazuyamishima: "kazuya",
+
+        king: "king",
+        kuma: "kuma",
+
+        kunimitsu: "kunimitsu",
+        kunimitsuii: "kunimitsu",
+
+        lars: "lars",
+        larsalexandersson: "lars",
+
+        law: "law",
+        marshalllaw: "law",
+
+        lee: "lee",
+        leechaolan: "lee",
+
+        leo: "leo",
+        leokliesen: "leo",
+
+        leroy: "leroy",
+        leroysmith: "leroy",
+
+        lidia: "lidia",
+        lidiasobieska: "lidia",
+
+        lili: "lili",
+        emiliederochefort: "lili",
+
+        miaryzo: "miary_zo",
+
+        nina: "nina",
+        ninawilliams: "nina",
+
+        panda: "panda",
+
+        paul: "paul",
+        paulphoenix: "paul",
+
+        raven: "raven",
+
+        reina: "reina",
+
+        rogerjr: "roger_jr",
+
+        shaheen: "shaheen",
+
+        steve: "steve",
+        stevefox: "steve",
+
+        victor: "victor",
+        victorchevalier: "victor",
+
+        xiaoyu: "xiaoyu",
+        lingxiaoyu: "xiaoyu",
+
+        yoshimitsu: "yoshimitsu",
+
+        zafina: "zafina"
+    };
+
+    const nombresParaBuscar = [
+        personaje.nombre,
+        personaje.nombreCompleto
+    ];
+
+    for (const nombre of nombresParaBuscar) {
+
+        const nombreNormalizado = normalizarNombre(nombre);
+
+        const clave = equivalencias[nombreNormalizado];
+
+        if (clave && typeof datosPersonajes !== "undefined") {
+
+            return datosPersonajes[clave] || {};
+        }
+
+        if (typeof datosPersonajes !== "undefined") {
+
+            const claveDirecta = Object.keys(datosPersonajes).find(
+                item => normalizarNombre(item) === nombreNormalizado
+            );
+
+            if (claveDirecta) {
+
+                return datosPersonajes[claveDirecta] || {};
+            }
+        }
+    }
+
+    return {};
+}
+
+
+// ========================================
 // ABRIR DETALLES DEL PERSONAJE
 // ========================================
 
@@ -244,12 +411,16 @@ function abrirDetalles(personaje) {
 
     if (!personaje) return;
 
-    // Guardamos el elemento que tenía el foco.
     elementoAnterior = document.activeElement;
 
-    // Colocamos la imagen del personaje.
+    // Obtenemos los datos complementarios del archivo local.
+    const datosLocales = obtenerDatosLocales(personaje);
+
+    // Imagen del personaje.
     imagenDetalle.src = personaje.imagen || "";
-    imagenDetalle.alt = "Imagen de " + (personaje.nombre || "personaje");
+
+    imagenDetalle.alt =
+        "Imagen de " + (personaje.nombre || "personaje");
 
     imagenDetalle.onerror = function () {
         this.style.display = "none";
@@ -257,55 +428,57 @@ function abrirDetalles(personaje) {
 
     imagenDetalle.style.display = "block";
 
-    // Mostramos la información principal.
+    // Información principal.
     document.getElementById("detalle-nombre").textContent =
         personaje.nombre || "Personaje";
 
     document.getElementById("detalle-nombre-completo").textContent =
         "Nombre completo: " +
-        obtenerDato(personaje, ["nombreCompleto", "longName", "LongName"]);
+        obtenerDato(personaje, [
+            "nombreCompleto",
+            "longName",
+            "LongName"
+        ]);
 
     document.getElementById("detalle-alias").textContent =
         "Alias: " +
-        obtenerDato(personaje, ["alias", "aliases", "Alias"]);
-
-    // Mostramos las características disponibles en la API.
-    document.getElementById("detalle-estilo").textContent =
         obtenerDato(personaje, [
+            "alias",
+            "aliases",
+            "Alias"
+        ]);
+
+    // Información obtenida desde datos-personajes.js.
+    document.getElementById("detalle-estilo").textContent =
+        obtenerDato(datosLocales, [
             "estiloCombate",
             "estiloLucha",
-            "fightingStyle",
-            "FightingStyle"
+            "fightingStyle"
         ]);
 
     document.getElementById("detalle-nacionalidad").textContent =
-        obtenerDato(personaje, [
+        obtenerDato(datosLocales, [
             "nacionalidad",
-            "nationality",
-            "Nationality"
+            "nationality"
         ]);
 
     document.getElementById("detalle-altura").textContent =
-        obtenerDato(personaje, [
+        obtenerDato(datosLocales, [
             "altura",
-            "height",
-            "Height"
+            "height"
         ]);
 
     document.getElementById("detalle-peso").textContent =
-        obtenerDato(personaje, [
+        obtenerDato(datosLocales, [
             "peso",
-            "weight",
-            "Weight"
+            "weight"
         ]);
 
-    // Mostramos la ventana.
+    // Mostrar ventana.
     ventanaPersonaje.hidden = false;
 
-    // Evitamos que la página se desplace detrás de la ventana.
     document.body.classList.add("modal-abierto");
 
-    // Colocamos el foco en el botón cerrar.
     cerrarPersonaje.focus();
 }
 
@@ -320,8 +493,8 @@ function cerrarDetalles() {
 
     document.body.classList.remove("modal-abierto");
 
-    // Devolvemos el foco al elemento anterior.
     if (elementoAnterior) {
+
         elementoAnterior.focus();
     }
 }
@@ -333,7 +506,6 @@ function cerrarDetalles() {
 
 if (listaPersonajes) {
 
-    // Detectamos los clics en las tarjetas.
     listaPersonajes.addEventListener("click", evento => {
 
         const tarjeta = evento.target.closest(".card");
@@ -345,7 +517,6 @@ if (listaPersonajes) {
         abrirDetalles(personajes[indice]);
     });
 
-    // Permitimos abrir las tarjetas con Enter o espacio.
     listaPersonajes.addEventListener("keydown", evento => {
 
         if (evento.key !== "Enter" && evento.key !== " ") {
@@ -369,21 +540,20 @@ if (listaPersonajes) {
 // EVENTOS PARA CERRAR LA VENTANA
 // ========================================
 
-// Botón de cerrar.
 cerrarPersonaje.addEventListener("click", cerrarDetalles);
 
-// Cerrar al pulsar fuera del contenido.
 ventanaPersonaje.addEventListener("click", evento => {
 
     if (evento.target === ventanaPersonaje) {
+
         cerrarDetalles();
     }
 });
 
-// Cerrar con la tecla Escape.
 document.addEventListener("keydown", evento => {
 
     if (evento.key === "Escape" && !ventanaPersonaje.hidden) {
+
         cerrarDetalles();
     }
 });
@@ -399,7 +569,8 @@ function filtrarPersonajes() {
 
     const resultado = personajes.filter(personaje => {
 
-        const nombre = (personaje.nombre || "").toLowerCase();
+        const nombre =
+            (personaje.nombre || "").toLowerCase();
 
         const nombreCompleto =
             (personaje.nombreCompleto || "").toLowerCase();
@@ -422,6 +593,7 @@ function filtrarPersonajes() {
 // ========================================
 
 if (buscador) {
+
     buscador.addEventListener("input", filtrarPersonajes);
 }
 
@@ -452,6 +624,7 @@ document.querySelectorAll(".header__link").forEach(enlace => {
     enlace.addEventListener("click", function() {
 
         document.querySelectorAll(".header__link").forEach(item => {
+
             item.classList.remove("header__link--activo");
         });
 

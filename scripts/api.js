@@ -1,4 +1,3 @@
-
 /* ========================================
    CRAZY TEKKEN
    CONSUMO DE API REST
